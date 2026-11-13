@@ -66,7 +66,7 @@ export function renderFooter(settings = {}, contact = {}) {
                 <a href="tel:${phone.replace(/\s+/g, '')}" class="footer-link">${phone}</a>
               </li>
               <li>
-                <a href="mailto:${email}" class="footer-link">${email}</a>
+                <a href="/contact" class="footer-link">${email}</a>
               </li>
               <li style="margin-top: 0.25rem;">
                 <a href="/contact" class="footer-link" style="color: var(--brand-blue-light); font-weight: 600;">Help &amp; Support &rarr;</a>

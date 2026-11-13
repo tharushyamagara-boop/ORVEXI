@@ -212,7 +212,7 @@ export function renderContact(contactData = {}) {
               <div class="contact-detail-body">
                 <span class="contact-detail-label">Email</span>
                 <span class="contact-detail-value">
-                  <a href="mailto:${email}">${email}</a>
+                  <a href="/contact" class="contact-form-link">${email}</a>
                 </span>
               </div>
             </div>

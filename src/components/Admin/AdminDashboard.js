@@ -315,7 +315,7 @@ function renderActiveTabContent(content) {
     case 'about':
       return renderAboutTab(content.about || {});
     case 'services':
-      return renderServicesTab(content.services || {});
+      return renderServicesTab(content.services || {}, content.servicePages || []);
     case 'portfolio':
       return renderPortfolioTab(content.portfolio || {});
     case 'bookings':
@@ -506,7 +506,7 @@ function renderAboutTab(about) {
 /* -------------------------------------------------------------------------- */
 /* TAB 3: Services & Activities                                               */
 /* -------------------------------------------------------------------------- */
-function renderServicesTab(servicesData) {
+function renderServicesTab(servicesData, servicePages = []) {
   const items = servicesData.items || [];
 
   const itemsHtml = items.map((s, index) => `
@@ -522,6 +522,32 @@ function renderServicesTab(servicesData) {
       <div style="display:flex; gap:0.5rem; flex-shrink:0;">
         <button class="btn-admin btn-admin-secondary btn-admin-sm btn-edit-service" data-index="${index}">Edit</button>
         <button class="btn-admin btn-admin-danger btn-admin-sm btn-del-service" data-index="${index}">Delete</button>
+      </div>
+    </div>
+  `).join('');
+
+  const servicePagesHtml = servicePages.map((s, idx) => `
+    <div style="background:rgba(11,14,23,0.7); border:1px solid rgba(24,150,234,0.14); border-radius:var(--radius-md); padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+          <span class="admin-badge admin-badge-info" style="font-size:0.72rem;">${escapeHtml(s.category || 'General')}</span>
+          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">/services/${escapeHtml(s.slug || '')}</span>
+        </div>
+        <h4 style="font-size:1.05rem; color:#fff; font-weight:700; margin-bottom:0.35rem;">${escapeHtml(s.title || '')}</h4>
+        <p style="color:var(--text-secondary); font-size:0.84rem; line-height:1.45; margin-bottom:0.75rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(s.desc || '')}</p>
+        
+        <div style="background:rgba(255,255,255,0.03); border-radius:6px; padding:0.5rem 0.65rem; border:1px dashed rgba(24,150,234,0.2); font-size:0.78rem;">
+          <div style="color:#60a5fa; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🔍 ${escapeHtml(s.seoTitle || s.title || '')}</div>
+          <div style="color:var(--text-muted); font-size:0.73rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">${escapeHtml(s.seoDesc || s.desc || '')}</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.06);">
+        <a href="/services/${escapeHtml(s.slug || '')}" target="_blank" style="color:var(--brand-blue-light); font-size:0.8rem; text-decoration:none; display:inline-flex; align-items:center; gap:3px;">
+          <span>Preview Page</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+        <button class="btn-admin btn-admin-secondary btn-admin-sm btn-edit-service-page" data-index="${idx}">Edit Page &amp; SEO</button>
       </div>
     </div>
   `).join('');
@@ -555,6 +581,19 @@ function renderServicesTab(servicesData) {
       <hr style="border:0; border-top:1px solid rgba(255,255,255,0.08); margin:1.5rem 0;">
 
       <div>${itemsHtml || '<p style="color:var(--text-muted);">No services configured.</p>'}</div>
+    </div>
+
+    <div class="admin-card" style="margin-top:2rem;">
+      <div class="admin-card-header">
+        <div>
+          <h2 class="admin-card-title">Mega-Menu Service Pages &amp; Google SEO</h2>
+          <p class="admin-card-subtitle">Manage details, capabilities, and Google Search Engine Optimization (meta title, description, and keywords) for all 16 service landing pages.</p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:1rem;">
+        ${servicePagesHtml || '<p style="color:var(--text-muted);">No service landing pages configured.</p>'}
+      </div>
     </div>
   `;
 }
@@ -3833,6 +3872,102 @@ function renderServiceEditorModal(service = {}, isNew = false, index = -1) {
   `;
 }
 
+function renderServicePageModal(service = {}, index = -1) {
+  const featuresStr = Array.isArray(service.features)
+    ? service.features.join('\n')
+    : (typeof service.features === 'string' ? service.features : '');
+
+  return `
+    <div class="admin-modal-backdrop" id="adminModalBackdrop">
+      <div class="admin-modal" style="max-width: 720px; max-height: 90vh; overflow-y: auto;">
+        <div class="admin-modal-header">
+          <h3 class="admin-modal-title">Edit Service Destination Page &amp; Google SEO</h3>
+          <button class="admin-modal-close" id="modalCloseBtn">&times;</button>
+        </div>
+
+        <form id="servicePageEditorForm" data-index="${index}">
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Service Title *</label>
+              <input type="text" id="srvPageTitleInput" class="admin-input" value="${escapeHtml(service.title || '')}" required>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Menu Category *</label>
+              <select id="srvPageCategorySelect" class="admin-input" style="background:#0f172a; color:#fff;" required>
+                <option value="Development" ${service.category === 'Development' ? 'selected' : ''}>Development</option>
+                <option value="Marketing" ${service.category === 'Marketing' ? 'selected' : ''}>Marketing</option>
+                <option value="Creative Branding" ${service.category === 'Creative Branding' ? 'selected' : ''}>Creative Branding</option>
+                <option value="Business Solutions" ${service.category === 'Business Solutions' ? 'selected' : ''}>Business Solutions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">URL Slug (Canonical Path) *</label>
+              <input type="text" id="srvPageSlugInput" class="admin-input" value="${escapeHtml(service.slug || '')}" required>
+              <div class="admin-helper-text">Accessible at /services/${escapeHtml(service.slug || '')}</div>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Tagline / Hero Subtitle</label>
+              <input type="text" id="srvPageTaglineInput" class="admin-input" value="${escapeHtml(service.tagline || '')}">
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Overview &amp; Detailed Description *</label>
+            <textarea id="srvPageDescInput" class="admin-textarea" rows="3" required>${escapeHtml(service.desc || '')}</textarea>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Key Deliverables &amp; Features (One per line)</label>
+            <textarea id="srvPageFeaturesInput" class="admin-textarea" rows="4" style="font-family:var(--font-mono); font-size:0.86rem; line-height:1.6;" placeholder="Enter one deliverable per line...">${escapeHtml(featuresStr)}</textarea>
+            <div class="admin-helper-text">Each bullet point displays as a capability card on the destination page.</div>
+          </div>
+
+          <hr style="border:0; border-top:1px solid rgba(255,255,255,0.08); margin:1.5rem 0;">
+
+          <!-- Google SEO Metadata Section -->
+          <h4 style="color:#60a5fa; font-size:0.98rem; font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Google Search Engine Optimization (SEO)</span>
+          </h4>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Google Meta Title (&lt;title&gt; tag) *</label>
+            <input type="text" id="srvPageSeoTitleInput" class="admin-input" value="${escapeHtml(service.seoTitle || service.title || '')}" required>
+            <div class="admin-helper-text">Optimal length: 50–60 characters. Displayed as the primary headline in Google search.</div>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Google Meta Description (&lt;meta name="description"&gt;) *</label>
+            <textarea id="srvPageSeoDescInput" class="admin-textarea" rows="2" required>${escapeHtml(service.seoDesc || service.desc || '')}</textarea>
+            <div class="admin-helper-text">Optimal length: 140–160 characters. Appears below the title in search engine snippets.</div>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Google Meta Keywords (Comma separated)</label>
+            <input type="text" id="srvPageKeywordsInput" class="admin-input" value="${escapeHtml(service.seoKeywords || '')}" placeholder="e.g. web design kigali, web development rwanda">
+          </div>
+
+          <!-- Live Google Search Result Preview -->
+          <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:1rem; margin-top:1.25rem;">
+            <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; margin-bottom:0.4rem;">Google Search Preview</div>
+            <div style="font-size:0.8rem; color:#cbd5e1; margin-bottom:0.15rem;">https://orvexi.rw &rsaquo; services &rsaquo; <span id="previewSlugText">${escapeHtml(service.slug || '')}</span></div>
+            <div id="previewTitleText" style="color:#60a5fa; font-size:1.05rem; font-weight:600; text-decoration:underline; cursor:pointer; margin-bottom:0.25rem;">${escapeHtml(service.seoTitle || service.title || '')}</div>
+            <div id="previewDescText" style="color:#94a3b8; font-size:0.85rem; line-height:1.45;">${escapeHtml(service.seoDesc || service.desc || '')}</div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
+            <button type="button" class="btn-admin btn-admin-secondary" id="modalCancelBtn">Cancel</button>
+            <button type="submit" class="btn-admin btn-admin-primary">Save Destination Page &amp; SEO</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
 function renderProjectEditorModal(project = {}, isNew = false, index = -1) {
   const tagsStr = Array.isArray(project.tags) ? project.tags.join(', ') : (project.tags || '');
   const featuresStr = Array.isArray(project.features) ? project.features.join('\n') : (typeof project.features === 'string' ? project.features : '');
@@ -4664,6 +4799,19 @@ export function initAdminEvents(onContentChange) {
         showAdminToast('Service removed', 'success');
         onContentChange();
       }
+    };
+  });
+
+  document.querySelectorAll('.btn-edit-service-page').forEach(btn => {
+    btn.onclick = () => {
+      const idx = parseInt(btn.getAttribute('data-index'), 10);
+      const servicePages = contentStore.getContent().servicePages || [];
+      const service = servicePages[idx];
+      if (!service) return;
+      const mount = document.getElementById('adminModalMount');
+      mount.innerHTML = renderServicePageModal(service, idx);
+      setupModalDismiss();
+      setupServicePageModalForm(onContentChange, closeModal);
     };
   });
 
@@ -6751,6 +6899,57 @@ function setupServiceModalForm(onContentChange, closeModal) {
       onContentChange();
     };
   }
+}
+
+function setupServicePageModalForm(onContentChange, closeModal) {
+  const form = document.getElementById('servicePageEditorForm');
+  if (!form) return;
+
+  const titleIn = document.getElementById('srvPageTitleInput');
+  const slugIn = document.getElementById('srvPageSlugInput');
+  const seoTitleIn = document.getElementById('srvPageSeoTitleInput');
+  const seoDescIn = document.getElementById('srvPageSeoDescInput');
+  const previewSlug = document.getElementById('previewSlugText');
+  const previewTitle = document.getElementById('previewTitleText');
+  const previewDesc = document.getElementById('previewDescText');
+
+  const updatePreview = () => {
+    if (previewSlug && slugIn) previewSlug.textContent = slugIn.value.trim() || 'slug';
+    if (previewTitle && seoTitleIn) previewTitle.textContent = seoTitleIn.value.trim() || titleIn?.value.trim() || 'Service Title';
+    if (previewDesc && seoDescIn) previewDesc.textContent = seoDescIn.value.trim() || 'Service description snippet...';
+  };
+
+  [titleIn, slugIn, seoTitleIn, seoDescIn].forEach(input => {
+    if (input) input.addEventListener('input', updatePreview);
+  });
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const idx = parseInt(form.getAttribute('data-index'), 10);
+    const servicePages = [...(contentStore.getContent().servicePages || [])];
+    if (idx < 0 || idx >= servicePages.length) return;
+
+    const rawFeatures = document.getElementById('srvPageFeaturesInput').value;
+    const features = rawFeatures.split('\n').map(f => f.trim()).filter(Boolean);
+
+    servicePages[idx] = {
+      ...servicePages[idx],
+      title: titleIn.value.trim(),
+      category: document.getElementById('srvPageCategorySelect').value.trim(),
+      slug: slugIn.value.trim(),
+      tagline: document.getElementById('srvPageTaglineInput').value.trim(),
+      desc: document.getElementById('srvPageDescInput').value.trim(),
+      features,
+      seoTitle: seoTitleIn.value.trim(),
+      seoDesc: seoDescIn.value.trim(),
+      seoKeywords: document.getElementById('srvPageKeywordsInput').value.trim()
+    };
+
+    await contentStore.saveContent({ servicePages });
+    showAdminToast('Service destination page & Google SEO saved!', 'success');
+    closeModal();
+    onContentChange();
+  };
 }
 
 function setupProjectModalForm(onContentChange, closeModal) {

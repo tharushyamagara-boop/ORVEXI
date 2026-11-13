@@ -24,6 +24,7 @@ import { renderFooter }         from './components/Footer.js';
 import { renderAdminPortal, initAdminEvents, renderFloatingAdminBar } from './components/Admin/AdminDashboard.js';
 import { renderPrivacyPolicy }  from './components/PrivacyPolicy.js';
 import { renderUnsubscribePage, initUnsubscribeEvents } from './components/Unsubscribe.js';
+import { renderServiceDetail }  from './components/ServiceDetail.js';
 
 function isCurrentRouteAdmin() {
   const hash = window.location.hash.toLowerCase();
@@ -53,6 +54,20 @@ function isCurrentRouteUnsubscribe() {
     return true;
   }
   return path === '/unsubscribe';
+}
+
+function getServiceDetailRoute() {
+  const hash = window.location.hash.toLowerCase();
+  const path = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+  if (hash.startsWith('#services/')) {
+    const slug = hash.replace('#services/', '');
+    window.history.replaceState(null, '', `/services/${slug}`);
+    return slug;
+  }
+  if (path.startsWith('/services/') && path !== '/services') {
+    return path.replace('/services/', '').replace(/\/$/, '');
+  }
+  return null;
 }
 
 function renderApp() {
@@ -130,6 +145,51 @@ function renderApp() {
     return;
   }
 
+  const serviceSlug = getServiceDetailRoute();
+  if (serviceSlug) {
+    const servicePages = content.servicePages || [];
+    const service = servicePages.find(s => s.slug.toLowerCase() === serviceSlug.toLowerCase()) || {
+      slug: serviceSlug,
+      title: serviceSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+      category: 'Solutions',
+      tagline: 'Professional Enterprise Services in Kigali, Rwanda',
+      desc: 'Expert digital, software, and marketing solutions tailored to grow your business.',
+      features: [
+        'Tailored strategy and execution',
+        'Dedicated project management',
+        'Full transparency and regular reporting'
+      ]
+    };
+
+    syncRouteSeo(`/services/${serviceSlug}`, service);
+
+    app.innerHTML = `
+      <div class="ambient-background">
+        <div class="ambient-grid"></div>
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="ambient-orb ambient-orb-3"></div>
+      </div>
+
+      ${renderNavbar(isAdmin, content.settings)}
+
+      <main id="mainContent">
+        ${renderServiceDetail(service, content.settings, content.contact)}
+      </main>
+
+      ${renderFooter(content.settings, content.contact)}
+      ${renderFloatingAdminBar()}
+    `;
+
+    initNavbarScroll();
+    initMobileDrawer();
+    initScrollReveal();
+    initContactForm();
+    initAdminEvents(renderApp);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return;
+  }
+
   // Render Public Website
   app.innerHTML = `
     <div class="ambient-background">
@@ -187,9 +247,30 @@ function syncSocialMetaTags(content) {
   } catch (e) {}
 }
 
-function syncRouteSeo(path = window.location.pathname) {
+function syncRouteSeo(path = window.location.pathname, customService = null) {
   try {
     const cleanPath = (path || '/').toLowerCase().replace(/\/$/, '') || '/';
+
+    // Dynamic SEO for individual service landing pages
+    if (cleanPath.startsWith('/services/') && cleanPath !== '/services') {
+      const slug = cleanPath.replace('/services/', '');
+      const service = customService || (contentStore.getContent().servicePages || []).find(s => s.slug === slug);
+      if (service) {
+        const title = service.seoTitle || `${service.title} | ORVEXI Kigali, Rwanda`;
+        const desc = service.seoDesc || service.desc || 'Professional services in Kigali, Rwanda by ORVEXI.';
+        document.title = title;
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', desc);
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', title);
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', desc);
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute('href', `https://orvexi.rw/services/${slug}`);
+        return;
+      }
+    }
+
     const seoMap = {
       '/': {
         title: 'ORVEXI — Web Development, .RW Domains, Cloud Hosting & Software | Kigali, Rwanda',
@@ -294,7 +375,20 @@ function initMobileDrawer() {
     backdrop.addEventListener('click', closeDrawer);
   }
 
+  const servicesToggle = document.getElementById('mobileServicesToggle');
+  const servicesSubmenu = document.getElementById('mobileServicesSubmenu');
+  if (servicesToggle && servicesSubmenu) {
+    servicesToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = servicesSubmenu.classList.toggle('open');
+      servicesToggle.classList.toggle('open', isOpen);
+      servicesToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
   drawer.querySelectorAll('a, button').forEach(el => {
+    if (el === servicesToggle) return;
     el.addEventListener('click', () => {
       closeDrawer();
     });
@@ -322,18 +416,48 @@ function initContactForm() {
   const success   = document.getElementById('contactSuccess');
   const bookAnotherBtn = document.getElementById('bookAnotherBtn');
 
-  // Pre-select service when clicking "Request Service" on any service card
-  document.querySelectorAll('.service-request-link').forEach(link => {
+  // Pre-select service if passed via URL parameter (?service=...)
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedService = urlParams.get('service');
+    if (requestedService) {
+      const select = document.getElementById('bookingService');
+      if (select) {
+        let found = false;
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.toLowerCase().includes(requestedService.toLowerCase()) || 
+              requestedService.toLowerCase().includes(select.options[i].value.toLowerCase())) {
+            select.selectedIndex = i;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          const newOpt = new Option(requestedService, requestedService, true, true);
+          select.add(newOpt);
+        }
+      }
+    }
+  } catch (e) { }
+
+  // Pre-select service when clicking "Request Service" on any service card, mega-menu item, or CTA button
+  document.querySelectorAll('.service-request-link, .mega-menu-link, .mobile-submenu-item, [data-service]').forEach(link => {
     link.addEventListener('click', () => {
       const serviceName = link.getAttribute('data-service');
       const select = document.getElementById('bookingService');
       if (select && serviceName) {
+        let found = false;
         for (let i = 0; i < select.options.length; i++) {
           if (select.options[i].value.toLowerCase().includes(serviceName.toLowerCase()) || 
               serviceName.toLowerCase().includes(select.options[i].value.toLowerCase())) {
             select.selectedIndex = i;
+            found = true;
             break;
           }
+        }
+        if (!found) {
+          const newOpt = new Option(serviceName, serviceName, true, true);
+          select.add(newOpt);
         }
       }
     });
@@ -622,19 +746,47 @@ document.addEventListener('click', (e) => {
   const href = link.getAttribute('href');
   if (!href) return;
 
+  // Intercept any mailto: links so they smoothly navigate to the contact us form instead of trying to open an email app
+  if (href.startsWith('mailto:')) {
+    e.preventDefault();
+    const wasStandalone = isCurrentRouteAdmin() || isCurrentRoutePrivacy() || isCurrentRouteUnsubscribe() || Boolean(getServiceDetailRoute());
+    window.history.pushState(null, '', '/contact');
+    if (wasStandalone) {
+      renderApp();
+    }
+    const target = document.getElementById('contact') || document.getElementById('get-in-touch');
+    if (target) {
+      const headerOffset = 70;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    }
+    return;
+  }
+
   // Relative path links (/contact, /about, /services, /portfolio, /, /privacy, /unsubscribe, /admin)
   if (href.startsWith('/') && !href.startsWith('//') && !link.hasAttribute('target') && !link.hasAttribute('download')) {
-    const raw = href.toLowerCase().replace(/\/$/, '') || '/';
+    const [pathPart] = href.split('?');
+    const raw = pathPart.toLowerCase().replace(/\/$/, '') || '/';
     const validRoutes = ['/', '/about', '/services', '/portfolio', '/contact', '/get-in-touch', '/privacy', '/unsubscribe', '/admin', '/home'];
+
+    if (raw.startsWith('/services/')) {
+      e.preventDefault();
+      window.history.pushState(null, '', href);
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     if (validRoutes.includes(raw)) {
       e.preventDefault();
       const canonicalRoute = (raw === '/get-in-touch' || raw === '/contact') ? '/contact' : (raw === '/home' ? '/' : raw);
+      const targetUrl = href.includes('?') ? (`${canonicalRoute}?${href.split('?')[1]}`) : canonicalRoute;
 
-      const isStandaloneRoute = canonicalRoute === '/admin' || canonicalRoute === '/privacy' || canonicalRoute === '/unsubscribe';
-      const wasStandaloneRoute = isCurrentRouteAdmin() || isCurrentRoutePrivacy() || isCurrentRouteUnsubscribe();
+      const isStandaloneRoute = canonicalRoute === '/admin' || canonicalRoute === '/privacy' || canonicalRoute === '/unsubscribe' || Boolean(getServiceDetailRoute());
+      const wasStandaloneRoute = isCurrentRouteAdmin() || isCurrentRoutePrivacy() || isCurrentRouteUnsubscribe() || Boolean(getServiceDetailRoute());
 
-      window.history.pushState(null, '', canonicalRoute);
+      window.history.pushState(null, '', targetUrl);
 
       if (isStandaloneRoute || wasStandaloneRoute) {
         renderApp();

@@ -8,6 +8,304 @@ const AUTH_USER_KEY = 'orvexi_admin_user';
 
 export const MASTER_DEFAULT_PASSWORD = 'Gavyn#123@Olga';
 
+export const DEFAULT_SERVICE_PAGES = [
+  // 1. Development
+  {
+    slug: "web-design-development",
+    category: "Development",
+    title: "Web Design & Development",
+    tagline: "Modern, High-Performance Websites Engineered for Conversion",
+    desc: "We create bespoke, responsive, and blazing-fast websites engineered to elevate your brand presence and turn visitors into loyal clients. Built with cutting-edge web technologies, SEO best practices, and accessible UX.",
+    features: [
+      "Custom UI/UX design tailored to your corporate brand identity",
+      "Mobile-first, fully responsive layouts across all screen resolutions",
+      "Core Web Vitals optimization for instant loading and high performance",
+      "Clean, semantic HTML5/CSS3 and modern JavaScript architectures",
+      "Built-in on-page technical SEO, structured schema data, and meta tags",
+      "Content Management System (CMS) integration for effortless updates"
+    ],
+    seoTitle: "Web Design & Development Services in Kigali, Rwanda | ORVEXI",
+    seoDesc: "High-performance web design and modern web development services in Kigali, Rwanda by ORVEXI. Fast, responsive, and SEO-engineered corporate websites.",
+    seoKeywords: "web design kigali, web development rwanda, corporate website design, custom web developer rwanda, orvexi tech"
+  },
+  {
+    slug: "mobile-app-development",
+    category: "Development",
+    title: "Mobile App Development",
+    tagline: "Native & Cross-Platform iOS and Android Applications",
+    desc: "Turn your vision into engaging mobile experiences. We design, engineer, and deploy native and cross-platform mobile apps for iOS and Android featuring offline sync, enterprise security, and intuitive user experiences.",
+    features: [
+      "Cross-platform engineering (Flutter / React Native) and native development",
+      "Secure authentication, biometrics, and role-based access control",
+      "Offline caching, real-time background sync, and push notifications",
+      "Payment gateway integrations (MTN Mobile Money, Airtel Money, Visa/Mastercard)",
+      "App Store (iOS) and Google Play Store submission and compliance management",
+      "Ongoing monitoring, crash analytics, and performance optimization"
+    ],
+    seoTitle: "Mobile App Development (iOS & Android) in Rwanda | ORVEXI",
+    seoDesc: "Professional mobile app development services in Rwanda. High-performance cross-platform iOS and Android apps engineered by ORVEXI.",
+    seoKeywords: "mobile app development rwanda, android developer kigali, ios app development rwanda, flutter developer rwanda"
+  },
+  {
+    slug: "web-application-development",
+    category: "Development",
+    title: "Web Application Development",
+    tagline: "Scalable Cloud Web Apps & Interactive SaaS Platforms",
+    desc: "From complex corporate portals to multi-tenant SaaS platforms, we architect and engineer scalable, robust web applications with modern frontend frameworks, secure REST/GraphQL APIs, and resilient cloud architectures.",
+    features: [
+      "Custom single-page applications (SPAs) and progressive web apps (PWAs)",
+      "Scalable microservices and RESTful API backend integrations",
+      "Enterprise-grade database architecture and high-availability clusters",
+      "Real-time collaboration, web sockets, and data visualization dashboards",
+      "Comprehensive security audits, encryption, and OWASP compliance",
+      "Automated CI/CD deployment pipelines for continuous delivery"
+    ],
+    seoTitle: "Custom Web Application Development Kigali | ORVEXI Software",
+    seoDesc: "Architecting scalable web applications, enterprise portals, and SaaS solutions in Kigali, Rwanda with ORVEXI's veteran engineering team.",
+    seoKeywords: "web application development, enterprise web apps rwanda, saas development kigali, custom web software rwanda"
+  },
+  {
+    slug: "custom-software-development",
+    category: "Development",
+    title: "Custom Software Development",
+    tagline: "Tailored Enterprise Software Engineered for Operational Excellence",
+    desc: "Off-the-shelf software doesn't always fit your exact business workflows. We design and build bespoke enterprise software solutions that automate operations, integrate legacy systems, and give your organization a distinct competitive advantage.",
+    features: [
+      "Tailored workflow automation and business process optimization",
+      "Legacy system modernization and cloud migration strategies",
+      "Secure enterprise API integrations and data synchronization bridges",
+      "Multi-tier role permissions, audit logging, and compliance reporting",
+      "Comprehensive documentation, source code handover, and team training",
+      "Dedicated SLA support, server health monitoring, and scaling roadmaps"
+    ],
+    seoTitle: "Custom Software Development Kigali, Rwanda | ORVEXI",
+    seoDesc: "Bespoke enterprise software development, systems integration, and workflow automation in Kigali, Rwanda by ORVEXI.",
+    seoKeywords: "custom software development rwanda, enterprise software kigali, software company rwanda, bespoke software engineering"
+  },
+
+  // 2. Marketing
+  {
+    slug: "seo-optimization",
+    category: "Marketing",
+    title: "Search Engine Optimization (SEO)",
+    tagline: "Dominate Search Rankings & Drive Qualified Organic Traffic",
+    desc: "Grow your digital footprint and capture high-intent customers on Google. Our data-driven SEO strategies combine technical site audits, keyword research, content optimization, and authoritative backlink building to secure sustainable top-page rankings.",
+    features: [
+      "In-depth technical SEO audits, crawl budget optimization, and site speed fixes",
+      "High-intent keyword research and competitor organic landscape analysis",
+      "On-page content optimization, structured schema data, and semantic tagging",
+      "Local SEO, Google Business Profile optimization, and local citation building",
+      "High-authority digital PR and white-hat link acquisition strategies",
+      "Monthly ranking reports, Google Search Console analytics, and conversion tracking"
+    ],
+    seoTitle: "SEO Services in Kigali, Rwanda | Search Engine Optimization | ORVEXI",
+    seoDesc: "Boost your website to the top of Google search results with proven technical, on-page, and local SEO services in Kigali, Rwanda by ORVEXI.",
+    seoKeywords: "seo services rwanda, search engine optimization kigali, seo agency rwanda, google ranking kigali, technical seo rwanda"
+  },
+  {
+    slug: "digital-marketing",
+    category: "Marketing",
+    title: "Digital Marketing",
+    tagline: "Data-Driven Multi-Channel Growth & Brand Acceleration",
+    desc: "Accelerate your revenue with end-to-end digital marketing campaigns that align with your business goals. We craft holistic strategies spanning paid acquisition, email automation, content marketing, and performance tracking.",
+    features: [
+      "Multi-channel digital marketing strategy tailored to your industry niche",
+      "Audience segmentation, buyer persona research, and journey mapping",
+      "High-converting lead generation funnels and landing page optimization",
+      "Automated email marketing workflows and customer retention drip campaigns",
+      "Performance marketing dashboards tracking CAC, ROAS, and customer LTV",
+      "Continuous A/B split testing to optimize conversion rates and marketing spend"
+    ],
+    seoTitle: "Digital Marketing Agency in Kigali, Rwanda | ORVEXI",
+    seoDesc: "Strategic digital marketing services in Rwanda. Drive customer acquisition, brand awareness, and revenue growth with ORVEXI.",
+    seoKeywords: "digital marketing rwanda, marketing agency kigali, digital advertising rwanda, growth marketing kigali"
+  },
+  {
+    slug: "social-media-marketing",
+    category: "Marketing",
+    title: "Social Media Marketing",
+    tagline: "Engage Your Community & Build Brand Loyalty Across Platforms",
+    desc: "Connect with your target audience where they spend their time. We produce compelling social media campaigns across LinkedIn, Instagram, X (Twitter), Facebook, and TikTok that build genuine brand affinity and generate qualified leads.",
+    features: [
+      "Cross-platform social media strategy and monthly content calendars",
+      "High-impact graphic design, video reels, and interactive carousel assets",
+      "Active community management, comment moderation, and audience engagement",
+      "Targeted paid social ad campaigns with hyper-focused demographic targeting",
+      "Influencer collaboration management and corporate social responsibility spotlights",
+      "Comprehensive monthly engagement, reach, and follower conversion reports"
+    ],
+    seoTitle: "Social Media Marketing Agency Kigali, Rwanda | ORVEXI",
+    seoDesc: "Build a vibrant brand presence and drive real customer engagement with professional social media marketing services in Rwanda by ORVEXI.",
+    seoKeywords: "social media marketing rwanda, social media management kigali, linkedin marketing rwanda, instagram marketing agency rwanda"
+  },
+  {
+    slug: "google-ads-management",
+    category: "Marketing",
+    title: "Google Ads Management",
+    tagline: "High-ROI Paid Search, Display & Performance Max Campaigns",
+    desc: "Maximize your return on ad spend with precision-targeted Google Ads campaigns. We manage Search, Display, Remarketing, and Performance Max campaigns that position your business in front of customers at the exact moment they search for your solutions.",
+    features: [
+      "Comprehensive keyword bidding strategy and negative keyword pruning",
+      "Compelling ad copy creation with dynamic keyword insertion",
+      "Conversion tracking setup with Google Tag Manager and GA4 integration",
+      "Landing page UX optimization to maximize Google Quality Score and lower CPC",
+      "Strategic Remarketing campaigns to re-engage past website visitors",
+      "Weekly bid optimization, budget monitoring, and transparent ROI reporting"
+    ],
+    seoTitle: "Google Ads Management Agency Rwanda | PPC Services | ORVEXI",
+    seoDesc: "Drive high-intent leads and sales with expert Google Ads management in Kigali, Rwanda. Certified PPC specialists maximizing your ad spend ROI.",
+    seoKeywords: "google ads management rwanda, ppc agency kigali, pay per click rwanda, google advertising kigali, search engine ads rwanda"
+  },
+
+  // 3. Creative Branding
+  {
+    slug: "branding-graphic-design",
+    category: "Creative Branding",
+    title: "Branding & Graphic Design",
+    tagline: "Distinctive Visual Identities That Command Attention",
+    desc: "Build an unforgettable corporate identity that sets you apart from competitors. We design cohesive visual brand systems including logos, typography, color palettes, corporate stationery, and marketing collaterals that resonate with your target market.",
+    features: [
+      "Complete corporate brand identity systems and logo design suites",
+      "Comprehensive Brand Guidelines (typography, color rules, logo usage)",
+      "Business cards, letterheads, invoice templates, and corporate stationery",
+      "Marketing brochures, product packaging, banners, and presentation decks",
+      "Vector illustrations, custom iconography, and visual design assets",
+      "Full print-ready and digital format asset handovers (AI, EPS, SVG, PNG)"
+    ],
+    seoTitle: "Branding & Graphic Design Studio Kigali, Rwanda | ORVEXI",
+    seoDesc: "Elevate your company with world-class corporate branding, logo design, and graphic design services in Kigali, Rwanda by ORVEXI.",
+    seoKeywords: "branding agency rwanda, graphic design kigali, corporate identity design rwanda, logo design rwanda, brand identity kigali"
+  },
+  {
+    slug: "ui-ux-design",
+    category: "Creative Branding",
+    title: "UI/UX Design",
+    tagline: "User-Centered Digital Experiences That Drive Engagement & Retention",
+    desc: "Bridge the gap between business objectives and user satisfaction. Our UI/UX design team crafts intuitive user journeys, wireframes, interactive prototypes, and production-ready design systems using Figma that delight users and drive conversion.",
+    features: [
+      "User research, persona development, and journey mapping",
+      "Information architecture, user flows, and wireframe blueprints",
+      "Interactive clickable prototypes for user testing and stakeholder review",
+      "Comprehensive Figma design systems with reusable component libraries",
+      "Design handoff with pixel-perfect CSS specifications for developers",
+      "Usability testing, heuristic evaluations, and accessibility compliance (WCAG)"
+    ],
+    seoTitle: "UI/UX Design Services Kigali, Rwanda | Figma Design | ORVEXI",
+    seoDesc: "Intuitive, user-centered UI/UX design services in Kigali, Rwanda. Transform your software and web platforms with ORVEXI's design studio.",
+    seoKeywords: "ui ux design rwanda, product design kigali, figma designer rwanda, website interface design kigali, mobile app ui ux rwanda"
+  },
+  {
+    slug: "content-creation",
+    category: "Creative Branding",
+    title: "Content Creation",
+    tagline: "Compelling Storytelling That Educates, Inspires & Converts",
+    desc: "Fuel your digital channels with high-value content that speaks directly to your audience's challenges. From thought leadership articles and case studies to video scripts and social graphics, we craft content that positions your brand as an industry leader.",
+    features: [
+      "SEO-optimized blog posts, thought leadership articles, and whitepapers",
+      "Website copywriting that converts visitors into paying customers",
+      "Case studies, client success stories, and corporate press releases",
+      "Video scriptwriting, visual storyboarding, and micro-video content",
+      "Email newsletter editorial design and customer communication campaigns",
+      "Editorial calendars and content distribution roadmaps"
+    ],
+    seoTitle: "Professional Content Creation & Copywriting Services Rwanda | ORVEXI",
+    seoDesc: "Engaging copywriting, blog writing, and digital content creation services in Kigali, Rwanda. Tell your story and build authority with ORVEXI.",
+    seoKeywords: "content creation rwanda, copywriting services kigali, blog writing rwanda, corporate content agency kigali"
+  },
+  {
+    slug: "website-maintenance-support",
+    category: "Creative Branding",
+    title: "Website Maintenance & Support",
+    tagline: "Proactive Security, 99.9% Uptime & Continuous Performance Updates",
+    desc: "Keep your website secure, blazing fast, and always up to date. Our dedicated maintenance and support packages provide regular software updates, daily automated backups, 24/7 security monitoring, and on-demand technical adjustments.",
+    features: [
+      "24/7 server uptime monitoring and rapid disaster recovery response",
+      "Daily automated cloud backups with one-click restoration guarantees",
+      "Regular core, plugin, and security patch updates with zero downtime",
+      "Malware scanning, firewall configuration, and SSL certificate renewals",
+      "Monthly site speed audits and database optimization routines",
+      "Dedicated monthly hours for content updates, banner changes, and bug fixes"
+    ],
+    seoTitle: "Website Maintenance & Technical Support Services Rwanda | ORVEXI",
+    seoDesc: "Ensure your website stays fast, secure, and always online with professional website maintenance and support plans in Kigali, Rwanda by ORVEXI.",
+    seoKeywords: "website maintenance rwanda, web support kigali, site security updates rwanda, wordpress maintenance rwanda"
+  },
+
+  // 4. Business Solutions
+  {
+    slug: "it-consultancy",
+    category: "Business Solutions",
+    title: "IT Consultancy",
+    tagline: "Strategic Technology Advisory for Scalable Enterprise Growth",
+    desc: "Navigate digital complexity with confidence. Our registered IT advisory services help organizations modernize legacy infrastructure, select optimal technology stacks, enhance cybersecurity posture, and align IT investments with overarching business goals.",
+    features: [
+      "Comprehensive technology stack audits and infrastructure health checks",
+      "Enterprise IT strategy roadmaps and digital roadmap planning",
+      "Cloud migration strategy (AWS, GCP, Azure) and cost optimization",
+      "Cybersecurity risk assessments and regulatory compliance advisory",
+      "Vendor evaluation, software procurement, and contract negotiations",
+      "Fractional CTO advisory and IT team leadership mentoring"
+    ],
+    seoTitle: "IT Consultancy & Technology Advisory Services Kigali | ORVEXI",
+    seoDesc: "Professional IT consultancy services registered with RDB. Enterprise infrastructure planning, cybersecurity, and strategic tech advisory in Rwanda.",
+    seoKeywords: "it consultancy rwanda, technology consultant kigali, it advisory services rwanda, cloud consulting kigali"
+  },
+  {
+    slug: "ai-solutions",
+    category: "Business Solutions",
+    title: "AI Solutions",
+    tagline: "Harness Artificial Intelligence to Automate, Predict & Innovate",
+    desc: "Transform your operational efficiency with intelligent automation. We design and integrate custom AI solutions, generative AI agents, predictive analytics models, and intelligent workflows tailored to your specific organizational needs.",
+    features: [
+      "Custom AI chatbot and virtual assistant integration for 24/7 customer support",
+      "Intelligent document processing and automated information extraction",
+      "Predictive analytics and machine learning models for forecasting",
+      "Enterprise LLM integration (OpenAI, Anthropic, Gemini) with private company data",
+      "Process automation bots replacing repetitive manual tasks",
+      "AI ethics, data privacy compliance, and model evaluation governance"
+    ],
+    seoTitle: "AI Solutions & Machine Learning Services Kigali, Rwanda | ORVEXI",
+    seoDesc: "Empower your business with cutting-edge AI solutions, generative AI integrations, and intelligent automation in Kigali, Rwanda by ORVEXI.",
+    seoKeywords: "ai solutions rwanda, artificial intelligence kigali, machine learning rwanda, ai automation kigali, enterprise llm integration rwanda"
+  },
+  {
+    slug: "digital-transformation",
+    category: "Business Solutions",
+    title: "Digital Transformation",
+    tagline: "Modernize Operations & Cultivate a Future-Ready Enterprise",
+    desc: "Reimagine the way your organization creates value in a digital-first economy. We guide businesses and institutions through comprehensive digital transformation—from paperless process digitization to integrated enterprise cloud platforms.",
+    features: [
+      "End-to-end organizational digital maturity assessment and strategy roadmap",
+      "Legacy paper-to-cloud digitization and automated approval workflows",
+      "Enterprise Resource Planning (ERP) and CRM evaluation and deployment",
+      "Change management training and digital tool adoption workshops",
+      "Cross-departmental data integration for unified executive visibility",
+      "Continuous innovation frameworks to maintain long-term competitive edge"
+    ],
+    seoTitle: "Digital Transformation Consulting in Kigali, Rwanda | ORVEXI",
+    seoDesc: "Accelerate your organization's digital evolution. Strategic digital transformation consulting and enterprise modernization in Rwanda by ORVEXI.",
+    seoKeywords: "digital transformation rwanda, business process automation kigali, enterprise modernization rwanda, digital consulting kigali"
+  },
+  {
+    slug: "project-collaboration",
+    category: "Business Solutions",
+    title: "Project Collaboration",
+    tagline: "Dedicated Engineering Teams & Agile Co-Development Partnerships",
+    desc: "Scale your technical capabilities seamlessly. We partner with international agencies, technology companies, and public institutions to deliver high-impact digital initiatives with transparent agile governance, daily standups, and shared repositories.",
+    features: [
+      "Dedicated agile development squads (Engineers, UI/UX Designers, QA, PMs)",
+      "Flexible engagement models: staff augmentation, dedicated teams, or fixed-scope",
+      "Transparent agile workflows with Jira/Linear, Slack, and daily standup ceremonies",
+      "Shared Git repositories, continuous code reviews, and enterprise QA testing",
+      "Timezone-aligned collaboration across East Africa, Europe, and the Americas",
+      "Strict non-disclosure agreements (NDAs) and full intellectual property transfer"
+    ],
+    seoTitle: "Technology Project Collaboration & Dedicated Teams Rwanda | ORVEXI",
+    seoDesc: "Collaborate with ORVEXI's elite engineering and digital talent. Agile co-development, dedicated teams, and technology partnerships in Kigali, Rwanda.",
+    seoKeywords: "project collaboration rwanda, software development partner kigali, dedicated development team rwanda, it outsourcing rwanda"
+  }
+];
+
 export const DEFAULT_CONTENT = {
   heroSlider: [
     {
@@ -18,7 +316,7 @@ export const DEFAULT_CONTENT = {
       subtitle: "A privately registered Rwandan technology company delivering software publishing, IT consultancy, data processing, and web services from Kigali.",
       image: "/images/slide1_kigali_tech.jpg",
       ctaPrimary: { label: "Our Services", url: "/services" },
-      ctaSecondary: { label: "Explore Portfolio", url: "/portfolio" },
+      ctaSecondary: { label: "Contact Us", url: "/contact" },
       enabled: true
     },
     {
@@ -286,7 +584,9 @@ export const DEFAULT_CONTENT = {
     footerText: "We deliver technology solutions from Kigali — software, IT consultancy, data hosting, and web services.",
     adminPassword: MASTER_DEFAULT_PASSWORD,
     recoveryEmail: "orvexi@loprok.com"
-  }
+  },
+
+  servicePages: DEFAULT_SERVICE_PAGES
 };
 
 class ContentStore {
@@ -321,8 +621,9 @@ class ContentStore {
           ? parsed.heroSlider
           : DEFAULT_CONTENT.heroSlider;
 
-        // Strip out "RDB Registered", TINs, and classification codes from cached slider
+        // Strip out "RDB Registered", TINs, and classification codes from cached slider, and ensure secondary button is Contact Us
         heroSlider = heroSlider.map(s => {
+          let updatedBadge = s.badge;
           if (s.badge && (
             s.badge.includes('1628324') ||
             s.badge.includes('RDB Registered') ||
@@ -330,9 +631,14 @@ class ContentStore {
             s.badge.includes('J6311') ||
             s.badge.includes('J5820')
           )) {
-            return { ...s, badge: '' };
+            updatedBadge = '';
           }
-          return s;
+          const ctaSec = s.ctaSecondary || {};
+          let updatedCtaSec = ctaSec;
+          if (!ctaSec.label || ctaSec.label === 'Explore Portfolio' || ctaSec.label === 'Get in Touch') {
+            updatedCtaSec = { label: 'Contact Us', url: '/contact' };
+          }
+          return { ...s, badge: updatedBadge, ctaSecondary: updatedCtaSec };
         });
 
         // Strip out wrapping / inconsistent badges (Enterprise, Flagship Platform, etc.) and ensure image exists
@@ -358,12 +664,25 @@ class ContentStore {
           });
         }
 
+        // Ensure all default servicePages exist and merge customizations
+        let servicePages = Array.isArray(parsed.servicePages) && parsed.servicePages.length > 0
+          ? parsed.servicePages
+          : DEFAULT_SERVICE_PAGES;
+
+        const existingSlugs = new Set(servicePages.map(s => s.slug));
+        for (const defService of DEFAULT_SERVICE_PAGES) {
+          if (!existingSlugs.has(defService.slug)) {
+            servicePages.push(defService);
+          }
+        }
+
         const merged = {
           ...DEFAULT_CONTENT,
           ...parsed,
           _lastModified: parsed._lastModified || 0,
           about: { ...DEFAULT_CONTENT.about, ...(parsed.about || {}) },
           services: { ...DEFAULT_CONTENT.services, ...(parsed.services || {}) },
+          servicePages,
           portfolio,
           contact: { ...DEFAULT_CONTENT.contact, ...(parsed.contact || {}) },
           settings,
@@ -439,6 +758,19 @@ class ContentStore {
           }
         }
       } catch (sve) { }
+
+      try {
+        const srvPageSnap = await getDoc(doc(db, 'content', 'servicePages'));
+        if (srvPageSnap.exists()) {
+          const srvPageData = srvPageSnap.data();
+          if (srvPageData && srvPageData.servicePages) {
+            if (!remoteContent) remoteContent = {};
+            remoteContent.servicePages = srvPageData.servicePages;
+            const spTime = srvPageData.lastModified || 0;
+            if (spTime > remoteTime) remoteTime = spTime;
+          }
+        }
+      } catch (spe) { }
 
       this.cloudSyncStatus = { status: 'synced', lastSynced: Date.now(), error: null };
 
@@ -576,7 +908,7 @@ class ContentStore {
       }, { merge: true });
 
       // 2. Also save section documents to prevent single-doc 1MB quotas
-      const sections = ['portfolio', 'heroSlider', 'services', 'about', 'team', 'testimonials', 'contact', 'faq', 'settings'];
+      const sections = ['portfolio', 'heroSlider', 'services', 'servicePages', 'about', 'team', 'testimonials', 'contact', 'faq', 'settings'];
       for (const sec of sections) {
         if (cleanContent[sec]) {
           await setDoc(doc(db, 'content', sec), {
