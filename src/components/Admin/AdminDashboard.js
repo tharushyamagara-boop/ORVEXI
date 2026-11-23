@@ -2464,8 +2464,8 @@ function renderDesignerCanvasBlocks(blocks) {
       case 'header':
         innerContent = `
           <div style="padding:24px 20px 14px; text-align:center; background:${styles.cardBg || '#0b101f'};">
-            <div class="designer-image-wrap" data-id="${b.id}" data-field="logoUrl" style="display:inline-block; position:relative; cursor:pointer;" title="Click to replace logo">
-              <img src="${b.logoUrl || '/Logo-WHITE.png'}" alt="${escapeHtml(b.companyName || 'ORVEXI')}" height="32" style="height:32px; margin-bottom:6px; display:inline-block;" />
+            <div class="designer-image-wrap designer-logo-wrap" data-id="${b.id}" data-field="logoUrl" style="display:inline-block; position:relative; cursor:pointer; width:auto; max-width:180px;" title="Click to replace logo">
+              <img class="designer-logo-img" src="${b.logoUrl || '/Logo-WHITE.png'}" alt="${escapeHtml(b.companyName || 'ORVEXI')}" height="32" style="height:32px !important; max-height:32px !important; width:auto !important; max-width:160px !important; margin-bottom:6px; display:inline-block;" />
               <div class="designer-image-overlay">
                 <button type="button" class="designer-replace-img-btn" data-id="${b.id}" data-field="logoUrl">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>

@@ -686,7 +686,7 @@ class EmailStore {
           return `
             <tr>
               <td align="center" style="padding:28px 20px 16px; background:${styles.cardBg}; text-align:center;">
-                <img src="${block.logoUrl || '/Logo-WHITE.png'}" alt="${block.companyName || 'ORVEXI'}" height="34" style="height:34px; margin-bottom:8px; display:inline-block;" />
+                <img class="email-header-logo" src="${block.logoUrl || '/Logo-WHITE.png'}" alt="${block.companyName || 'ORVEXI'}" height="34" style="height:34px !important; max-height:34px !important; width:auto !important; max-width:180px !important; margin-bottom:8px; display:inline-block; border:0; outline:none; text-decoration:none;" />
                 <div style="font-size:12px; color:#1896ea; letter-spacing:1px; text-transform:uppercase; font-weight:600; font-family:${styles.fontFamily};">${block.tagline || ''}</div>
               </td>
             </tr>
@@ -859,11 +859,24 @@ class EmailStore {
   <title>${b.subject || 'ORVEXI Communication'}</title>
   <style>
     /* Responsive email baseline */
-    img { max-width: 100% !important; height: auto !important; }
+    img { max-width: 100%; height: auto; }
+    .email-header-logo {
+      height: 34px !important;
+      max-height: 34px !important;
+      width: auto !important;
+      max-width: 180px !important;
+      display: inline-block !important;
+    }
     @media only screen and (max-width: 600px) {
       .email-container-table {
         width: 100% !important;
         max-width: 100% !important;
+      }
+      .email-header-logo {
+        height: 32px !important;
+        max-height: 32px !important;
+        width: auto !important;
+        max-width: 160px !important;
       }
     }
   </style>
