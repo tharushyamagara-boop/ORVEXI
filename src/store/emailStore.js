@@ -3,14 +3,14 @@
 // public web publication linking, and dispatch history.
 
 import { db } from '../firebase.js';
-import { 
-  collection, 
-  doc, 
-  setDoc, 
-  getDocs, 
-  query, 
-  orderBy, 
-  serverTimestamp 
+import {
+  collection,
+  doc,
+  setDoc,
+  getDocs,
+  query,
+  orderBy,
+  serverTimestamp
 } from 'firebase/firestore';
 
 const CAMPAIGN_STORAGE_KEY = 'orvexi_email_campaign_v1';
@@ -243,7 +243,7 @@ export function auditEmailDeliverability(campaign, blocks) {
   const blocksList = blocks || [];
 
   const spamWords = [
-    'free', '100% free', 'guaranteed', 'winner', 'risk free', 'click here', 
+    'free', '100% free', 'guaranteed', 'winner', 'risk free', 'click here',
     'buy now', 'act now', 'urgent', 'make money', 'cash bonus', 'exclusive deal',
     'congratulations', 'no catch', 'credit card', 'instant payout'
   ];
@@ -420,7 +420,7 @@ class EmailStore {
           return parsed;
         }
       }
-    } catch (e) {}
+    } catch (e) { }
     return JSON.parse(JSON.stringify(DEFAULT_CAMPAIGN));
   }
 
@@ -431,7 +431,7 @@ class EmailStore {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) return parsed;
       }
-    } catch (e) {}
+    } catch (e) { }
     return [];
   }
 
@@ -443,7 +443,7 @@ class EmailStore {
     };
     try {
       localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(this.campaign));
-    } catch (e) {}
+    } catch (e) { }
     this.notify();
   }
 
@@ -456,7 +456,7 @@ class EmailStore {
 
   notify() {
     this.listeners.forEach(fn => {
-      try { fn(this.campaign); } catch (e) {}
+      try { fn(this.campaign); } catch (e) { }
     });
   }
 
@@ -477,7 +477,7 @@ class EmailStore {
           this.history = Array.from(map.values());
           try {
             localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(this.history));
-          } catch (e) {}
+          } catch (e) { }
         }
       }
     } catch (e) {
@@ -718,22 +718,22 @@ class EmailStore {
           return `
             <tr>
               <td style="padding:16px 24px; background:${styles.cardBg};">
-                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px;">
-                  <tr>
-                    <td width="42%" valign="top" style="padding:14px;">
-                      <img src="${block.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="${block.imageAlt || ''}" width="100%" style="width:100%; border-radius:6px; display:block; object-fit:cover; max-height:160px;" />
-                    </td>
-                    <td width="58%" valign="top" style="padding:14px 16px;">
-                      <h3 style="margin:0 0 8px; font-size:16px; color:${styles.accentColor}; font-weight:700; font-family:${styles.fontFamily};">${block.title || ''}</h3>
-                      <p style="margin:0 0 14px; font-size:13px; line-height:1.5; color:#cbd5e1; font-family:${styles.fontFamily};">${block.desc || ''}</p>
-                      ${block.btnText ? `
-                        <a href="${block.btnUrl || '#'}" style="display:inline-block; background:${styles.accentColor}; color:#0b1402; font-size:12px; font-weight:700; padding:8px 16px; border-radius:4px; text-decoration:none; font-family:${styles.fontFamily};">
-                          ${block.btnText}
-                        </a>
-                      ` : ''}
-                    </td>
-                  </tr>
-                </table>
+                <div class="email-col2-card" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:14px; display:grid; grid-template-columns:1fr 1.3fr; grid-template-areas:'photo title' 'photo text'; column-gap:16px; row-gap:6px;">
+                  <div class="email-col2-title-wrap" style="grid-area:title;">
+                    <h3 style="margin:0 0 6px; font-size:16px; color:${styles.accentColor}; font-weight:700; font-family:${styles.fontFamily};">${block.title || ''}</h3>
+                  </div>
+                  <div class="email-col2-photo-wrap" style="grid-area:photo;">
+                    <img src="${block.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="${block.imageAlt || ''}" width="100%" style="width:100%; border-radius:6px; display:block; object-fit:cover; max-height:160px;" />
+                  </div>
+                  <div class="email-col2-text-wrap" style="grid-area:text;">
+                    <p style="margin:0 0 14px; font-size:13px; line-height:1.5; color:#cbd5e1; font-family:${styles.fontFamily};">${block.desc || ''}</p>
+                    ${block.btnText ? `
+                      <a href="${block.btnUrl || '#'}" style="display:inline-block; background:${styles.accentColor}; color:#0b1402; font-size:12px; font-weight:700; padding:8px 16px; border-radius:4px; text-decoration:none; font-family:${styles.fontFamily};">
+                        ${block.btnText}
+                      </a>
+                    ` : ''}
+                  </div>
+                </div>
               </td>
             </tr>
           `;
@@ -837,6 +837,42 @@ class EmailStore {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${b.subject || 'ORVEXI Communication'}</title>
+  <style>
+    @media only screen and (max-width: 600px) {
+      .email-container-table {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .email-col2-card {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        gap: 12px !important;
+      }
+      .email-col2-title-wrap {
+        order: 1 !important;
+        width: 100% !important;
+        display: block !important;
+      }
+      .email-col2-photo-wrap {
+        order: 2 !important;
+        width: 100% !important;
+        display: block !important;
+      }
+      .email-col2-photo-wrap img {
+        width: 100% !important;
+        max-height: 240px !important;
+        object-fit: cover !important;
+        border-radius: 6px !important;
+      }
+      .email-col2-text-wrap {
+        order: 3 !important;
+        width: 100% !important;
+        display: block !important;
+      }
+    }
+  </style>
 </head>
 <body style="margin:0; padding:0; background-color:${styles.emailBg}; font-family:${styles.fontFamily};">
   ${b.includeBrowserViewHeader ? `
@@ -848,7 +884,7 @@ class EmailStore {
     <tr>
       <td align="center">
         <!-- Container Table -->
-        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background:${styles.cardBg}; border-radius:${styles.borderRadius}px; overflow:hidden; box-shadow:0 12px 36px rgba(0,0,0,0.5); border:1px solid rgba(24,150,234,0.18);">
+        <table class="email-container-table" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background:${styles.cardBg}; border-radius:${styles.borderRadius}px; overflow:hidden; box-shadow:0 12px 36px rgba(0,0,0,0.5); border:1px solid rgba(24,150,234,0.18);">
           ${blocksHtml}
         </table>
       </td>
@@ -912,7 +948,7 @@ class EmailStore {
     this.history = [record, ...this.history];
     try {
       localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(this.history));
-    } catch (e) {}
+    } catch (e) { }
     this.notify();
 
     // 2. Background Firestore sync
@@ -920,7 +956,7 @@ class EmailStore {
       try {
         setDoc(doc(db, 'email_campaigns', id), record, { merge: true })
           .catch(err => console.warn('Firestore email campaign sync skipped:', err.message || err));
-      } catch (e) {}
+      } catch (e) { }
     }
 
     return record;

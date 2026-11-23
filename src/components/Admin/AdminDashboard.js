@@ -110,14 +110,14 @@ export function renderAdminPortal() {
             <!-- Admin User Badge -->
             <div class="admin-user-badge">
               ${adminUser.photo
-        ? `<img src="${adminUser.photo}" alt="" class="admin-user-avatar">`
-        : `<span class="admin-user-initial">${(adminUser.name || 'A')[0].toUpperCase()}</span>`
-      }
+      ? `<img src="${adminUser.photo}" alt="" class="admin-user-avatar">`
+      : `<span class="admin-user-initial">${(adminUser.name || 'A')[0].toUpperCase()}</span>`
+    }
               <span style="font-weight:600; color:var(--text-primary);">${adminUser.name || 'Admin'}</span>
               ${adminUser.provider === 'google'
-        ? `<span style="font-size:0.7rem; color:var(--brand-blue-light);">(Google)</span>`
-        : ''
-      }
+      ? `<span style="font-size:0.7rem; color:var(--brand-blue-light);">(Google)</span>`
+      : ''
+    }
             </div>
 
             <a href="/" class="btn-admin btn-admin-secondary btn-admin-sm">
@@ -2503,10 +2503,15 @@ function renderDesignerCanvasBlocks(blocks) {
       case 'columns2':
         innerContent = `
           <div style="padding:14px 20px; background:${styles.cardBg || '#0b101f'};">
-            <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:12px; align-items:center;">
-              <div>
+            <div class="designer-col2-card" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:12px;">
+              <div class="designer-col2-title-wrap">
+                <h4 class="editable-text" contenteditable="true" data-id="${b.id}" data-field="title" style="margin:0 0 6px; font-size:15px; color:${styles.accentColor || '#84cc16'}; font-weight:700; outline:none;" title="Click to edit title">
+                  ${escapeHtml(b.title || 'Feature Title')}
+                </h4>
+              </div>
+              <div class="designer-col2-photo-wrap">
                 <div class="designer-image-wrap" data-id="${b.id}" data-field="imageUrl" style="position:relative; cursor:pointer; border-radius:6px; overflow:hidden;" title="Click to replace image">
-                  <img src="${b.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="" style="width:100%; border-radius:6px; max-height:140px; object-fit:cover; display:block;" />
+                  <img src="${b.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="" style="width:100%; border-radius:6px; max-height:160px; object-fit:cover; display:block;" />
                   <div class="designer-image-overlay">
                     <button type="button" class="designer-replace-img-btn" data-id="${b.id}" data-field="imageUrl">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
@@ -2515,11 +2520,8 @@ function renderDesignerCanvasBlocks(blocks) {
                   </div>
                 </div>
               </div>
-              <div>
-                <h4 class="editable-text" contenteditable="true" data-id="${b.id}" data-field="title" style="margin:0 0 6px; font-size:15px; color:${styles.accentColor || '#84cc16'}; font-weight:700; outline:none;">
-                  ${escapeHtml(b.title || 'Feature Title')}
-                </h4>
-                <p class="editable-text" contenteditable="true" data-id="${b.id}" data-field="desc" style="margin:0 0 10px; font-size:12px; line-height:1.45; color:#cbd5e1; outline:none;">
+              <div class="designer-col2-text-wrap">
+                <p class="editable-text" contenteditable="true" data-id="${b.id}" data-field="desc" style="margin:0 0 10px; font-size:12px; line-height:1.45; color:#cbd5e1; outline:none;" title="Click to edit text">
                   ${escapeHtml(b.desc || 'Feature description...')}
                 </p>
                 ${b.btnText ? `
@@ -2889,14 +2891,20 @@ function renderImportContactsModal() {
 function renderEmailPreviewModal(htmlContent) {
   return `
     <div class="admin-modal-backdrop" id="adminModalBackdrop">
-      <div class="admin-modal" style="max-width:680px; width:95vw;">
-        <div class="admin-modal-header">
-          <h3 class="admin-modal-title">Email Preview</h3>
+      <div class="admin-modal" style="max-width:760px; width:95vw;">
+        <div class="admin-modal-header" style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <h3 class="admin-modal-title" style="margin:0;">Email Preview</h3>
+            <div style="display:inline-flex; background:rgba(255,255,255,0.08); padding:2px; border-radius:6px; gap:2px;">
+              <button type="button" id="previewDesktopToggle" class="btn-admin btn-admin-sm btn-admin-primary" style="padding:0.25rem 0.65rem; font-size:0.75rem;">Desktop</button>
+              <button type="button" id="previewMobileToggle" class="btn-admin btn-admin-sm btn-admin-secondary" style="padding:0.25rem 0.65rem; font-size:0.75rem;">Mobile (380px)</button>
+            </div>
+          </div>
           <button class="admin-modal-close" id="modalCloseBtn">&times;</button>
         </div>
 
-        <div style="padding:1.25rem;">
-          <iframe id="emailPreviewIframe" style="width:100%; height:550px; border:none; border-radius:8px; background:#fff;"></iframe>
+        <div style="padding:1.25rem; background:#07090e; display:flex; justify-content:center; overflow-x:auto;">
+          <iframe id="emailPreviewIframe" style="width:100%; max-width:650px; height:550px; border:none; border-radius:8px; background:#fff; transition:max-width 0.25s ease, width 0.25s ease;"></iframe>
         </div>
 
         <div style="display:flex; justify-content:flex-end; padding:0.75rem 1.25rem; border-top:1px solid rgba(255,255,255,0.08);">
@@ -2905,6 +2913,25 @@ function renderEmailPreviewModal(htmlContent) {
       </div>
     </div>
   `;
+}
+
+function setupPreviewModalToggles(iframe) {
+  const dtBtn = document.getElementById('previewDesktopToggle');
+  const mbBtn = document.getElementById('previewMobileToggle');
+  if (dtBtn && mbBtn && iframe) {
+    dtBtn.onclick = () => {
+      iframe.style.maxWidth = '650px';
+      iframe.style.width = '100%';
+      dtBtn.className = 'btn-admin btn-admin-sm btn-admin-primary';
+      mbBtn.className = 'btn-admin btn-admin-sm btn-admin-secondary';
+    };
+    mbBtn.onclick = () => {
+      iframe.style.maxWidth = '380px';
+      iframe.style.width = '380px';
+      mbBtn.className = 'btn-admin btn-admin-sm btn-admin-primary';
+      dtBtn.className = 'btn-admin btn-admin-sm btn-admin-secondary';
+    };
+  }
 }
 
 function renderDispatchSuccessModal(record, zohoResult = null) {
@@ -3085,38 +3112,38 @@ async function openDeliveryLogsModal() {
         </div>
         <div style="display:flex; flex-direction:column; gap:0.6rem;">
           ${logs.map(log => {
-            const info = log.email_info || {};
-            const toList = (info.to || []).map(t => t.address).join(', ') || 'N/A';
-            const subject = info.subject || '(No Subject)';
-            const time = info.processed_time ? new Date(info.processed_time).toLocaleString() : 'N/A';
-            const delivery = log.email_delivery_details || {};
-            const hardbounces = delivery.hardbounce || [];
-            const softbounces = delivery.softbounce || [];
-            const isHardBounce = hardbounces.length > 0;
-            const isSoftBounce = softbounces.length > 0;
+        const info = log.email_info || {};
+        const toList = (info.to || []).map(t => t.address).join(', ') || 'N/A';
+        const subject = info.subject || '(No Subject)';
+        const time = info.processed_time ? new Date(info.processed_time).toLocaleString() : 'N/A';
+        const delivery = log.email_delivery_details || {};
+        const hardbounces = delivery.hardbounce || [];
+        const softbounces = delivery.softbounce || [];
+        const isHardBounce = hardbounces.length > 0;
+        const isSoftBounce = softbounces.length > 0;
 
-            let statusBadge = `<span style="background:rgba(132,204,22,0.15); color:#84cc16; border:1px solid rgba(132,204,22,0.4); padding:0.18rem 0.55rem; border-radius:12px; font-size:0.72rem; font-weight:700;">✓ Dispatched</span>`;
-            let bounceDetail = '';
+        let statusBadge = `<span style="background:rgba(132,204,22,0.15); color:#84cc16; border:1px solid rgba(132,204,22,0.4); padding:0.18rem 0.55rem; border-radius:12px; font-size:0.72rem; font-weight:700;">✓ Dispatched</span>`;
+        let bounceDetail = '';
 
-            if (isHardBounce) {
-              const hb = hardbounces[0];
-              statusBadge = `<span style="background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.4); padding:0.18rem 0.55rem; border-radius:12px; font-size:0.72rem; font-weight:700;">✗ Bounced (${escapeHtml(hb.category || 'Hard Bounce')})</span>`;
-              bounceDetail = `
+        if (isHardBounce) {
+          const hb = hardbounces[0];
+          statusBadge = `<span style="background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.4); padding:0.18rem 0.55rem; border-radius:12px; font-size:0.72rem; font-weight:700;">✗ Bounced (${escapeHtml(hb.category || 'Hard Bounce')})</span>`;
+          bounceDetail = `
                 <div style="margin-top:0.4rem; padding:0.4rem 0.6rem; background:rgba(239,68,68,0.1); border-left:3px solid #ef4444; border-radius:4px; font-size:0.74rem; color:#fca5a5; font-family:var(--font-mono); word-break:break-all;">
                   <strong>Recipient Mail Server:</strong> ${escapeHtml(hb.reason || 'User not found or mailbox rejected')}
                 </div>
               `;
-            } else if (isSoftBounce) {
-              const sb = softbounces[0];
-              statusBadge = `<span style="background:rgba(234,179,8,0.15); color:#eab308; border:1px solid rgba(234,179,8,0.4); padding:0.18rem 0.55rem; border-radius:12px; font-size:0.72rem; font-weight:700;">⚠ Soft Bounce</span>`;
-              bounceDetail = `
+        } else if (isSoftBounce) {
+          const sb = softbounces[0];
+          statusBadge = `<span style="background:rgba(234,179,8,0.15); color:#eab308; border:1px solid rgba(234,179,8,0.4); padding:0.18rem 0.55rem; border-radius:12px; font-size:0.72rem; font-weight:700;">⚠ Soft Bounce</span>`;
+          bounceDetail = `
                 <div style="margin-top:0.4rem; padding:0.4rem 0.6rem; background:rgba(234,179,8,0.1); border-left:3px solid #eab308; border-radius:4px; font-size:0.74rem; color:#fde047; font-family:var(--font-mono);">
                   ${escapeHtml(sb.reason || 'Temporary delivery delay')}
                 </div>
               `;
-            }
+        }
 
-            return `
+        return `
               <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.07); border-radius:6px; padding:0.75rem 0.9rem;">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
                   <div style="flex:1; min-width:240px;">
@@ -3131,7 +3158,7 @@ async function openDeliveryLogsModal() {
                 ${bounceDetail}
               </div>
             `;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     } catch (err) {
@@ -5913,6 +5940,7 @@ export function initAdminEvents(onContentChange) {
         const iframe = document.getElementById('emailPreviewIframe');
         if (iframe) {
           iframe.srcdoc = emailStore.generateHtml();
+          setupPreviewModalToggles(iframe);
         }
       };
     }
@@ -6159,6 +6187,7 @@ export function initAdminEvents(onContentChange) {
         const iframe = document.getElementById('emailPreviewIframe');
         if (iframe) {
           iframe.srcdoc = emailStore.generateHtml();
+          setupPreviewModalToggles(iframe);
         }
       };
     });

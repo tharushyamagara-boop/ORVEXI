@@ -1789,6 +1789,83 @@
   max-width: 380px;
 }
 
+/* Email Designer 2-Column Responsive Stacking */
+.designer-col2-card {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  grid-template-areas:
+    "photo title"
+    "photo text";
+  column-gap: 16px;
+  row-gap: 6px;
+  align-items: start;
+}
+
+.designer-col2-photo-wrap {
+  grid-area: photo;
+}
+
+.designer-col2-title-wrap {
+  grid-area: title;
+}
+
+.designer-col2-text-wrap {
+  grid-area: text;
+}
+
+/* Mobile View: Vertical Alignment (1. Title -> 2. Photo -> 3. Text) */
+.designer-canvas.mobile .designer-col2-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.designer-canvas.mobile .designer-col2-title-wrap {
+  order: 1 !important;
+  width: 100% !important;
+}
+
+.designer-canvas.mobile .designer-col2-photo-wrap {
+  order: 2 !important;
+  width: 100% !important;
+}
+
+.designer-canvas.mobile .designer-col2-photo-wrap img {
+  width: 100% !important;
+  max-height: 220px !important;
+  object-fit: cover !important;
+}
+
+.designer-canvas.mobile .designer-col2-text-wrap {
+  order: 3 !important;
+  width: 100% !important;
+}
+
+@media (max-width: 600px) {
+  .designer-col2-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .designer-col2-title-wrap {
+    order: 1 !important;
+    width: 100% !important;
+  }
+  .designer-col2-photo-wrap {
+    order: 2 !important;
+    width: 100% !important;
+  }
+  .designer-col2-photo-wrap img {
+    width: 100% !important;
+    max-height: 220px !important;
+    object-fit: cover !important;
+  }
+  .designer-col2-text-wrap {
+    order: 3 !important;
+    width: 100% !important;
+  }
+}
+
 /* Right spacer: identical flex: 1 to left column, keeping canvas centered in viewport */
 .designer-right-spacer {
   flex: 1;
