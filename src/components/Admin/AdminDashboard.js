@@ -2503,15 +2503,17 @@ function renderDesignerCanvasBlocks(blocks) {
       case 'columns2':
         innerContent = `
           <div style="padding:14px 20px; background:${styles.cardBg || '#0b101f'};">
-            <div class="designer-col2-card" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:12px;">
-              <div class="designer-col2-title-wrap">
-                <h4 class="editable-text" contenteditable="true" data-id="${b.id}" data-field="title" style="margin:0 0 6px; font-size:15px; color:${styles.accentColor || '#84cc16'}; font-weight:700; outline:none;" title="Click to edit title">
+            <div class="designer-col2-card" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:16px; display:block;">
+              <!-- 1. Title -->
+              <div class="designer-col2-title-wrap" style="display:block; width:100%; margin-bottom:10px;">
+                <h4 class="editable-text" contenteditable="true" data-id="${b.id}" data-field="title" style="margin:0; font-size:16px; line-height:1.35; color:${styles.accentColor || '#84cc16'}; font-weight:700; outline:none;" title="Click to edit title">
                   ${escapeHtml(b.title || 'Feature Title')}
                 </h4>
               </div>
-              <div class="designer-col2-photo-wrap">
+              <!-- 2. Photo -->
+              <div class="designer-col2-photo-wrap" style="display:block; width:100%; margin-bottom:12px;">
                 <div class="designer-image-wrap" data-id="${b.id}" data-field="imageUrl" style="position:relative; cursor:pointer; border-radius:6px; overflow:hidden;" title="Click to replace image">
-                  <img src="${b.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="" style="width:100%; border-radius:6px; max-height:160px; object-fit:cover; display:block;" />
+                  <img src="${b.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="" style="width:100%; border-radius:6px; max-height:280px; object-fit:cover; display:block;" />
                   <div class="designer-image-overlay">
                     <button type="button" class="designer-replace-img-btn" data-id="${b.id}" data-field="imageUrl">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
@@ -2520,8 +2522,9 @@ function renderDesignerCanvasBlocks(blocks) {
                   </div>
                 </div>
               </div>
-              <div class="designer-col2-text-wrap">
-                <p class="editable-text" contenteditable="true" data-id="${b.id}" data-field="desc" style="margin:0 0 10px; font-size:12px; line-height:1.45; color:#cbd5e1; outline:none;" title="Click to edit text">
+              <!-- 3. Text & Action Button -->
+              <div class="designer-col2-text-wrap" style="display:block; width:100%;">
+                <p class="editable-text" contenteditable="true" data-id="${b.id}" data-field="desc" style="margin:0 0 12px; font-size:13px; line-height:1.55; color:#cbd5e1; outline:none;" title="Click to edit text">
                   ${escapeHtml(b.desc || 'Feature description...')}
                 </p>
                 ${b.btnText ? `

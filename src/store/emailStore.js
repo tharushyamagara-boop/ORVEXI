@@ -717,23 +717,43 @@ class EmailStore {
         case 'columns2':
           return `
             <tr>
-              <td style="padding:16px 24px; background:${styles.cardBg};">
-                <div class="email-col2-card" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:14px; display:grid; grid-template-columns:1fr 1.3fr; grid-template-areas:'photo title' 'photo text'; column-gap:16px; row-gap:6px;">
-                  <div class="email-col2-title-wrap" style="grid-area:title;">
-                    <h3 style="margin:0 0 6px; font-size:16px; color:${styles.accentColor}; font-weight:700; font-family:${styles.fontFamily};">${block.title || ''}</h3>
-                  </div>
-                  <div class="email-col2-photo-wrap" style="grid-area:photo;">
-                    <img src="${block.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="${block.imageAlt || ''}" width="100%" style="width:100%; border-radius:6px; display:block; object-fit:cover; max-height:160px;" />
-                  </div>
-                  <div class="email-col2-text-wrap" style="grid-area:text;">
-                    <p style="margin:0 0 14px; font-size:13px; line-height:1.5; color:#cbd5e1; font-family:${styles.fontFamily};">${block.desc || ''}</p>
-                    ${block.btnText ? `
-                      <a href="${block.btnUrl || '#'}" style="display:inline-block; background:${styles.accentColor}; color:#0b1402; font-size:12px; font-weight:700; padding:8px 16px; border-radius:4px; text-decoration:none; font-family:${styles.fontFamily};">
-                        ${block.btnText}
-                      </a>
-                    ` : ''}
-                  </div>
-                </div>
+              <td style="padding:14px 20px; background:${styles.cardBg};">
+                <!-- Vertical Stack Feature Card: 1. Title -> 2. Photo -> 3. Text -->
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:100%; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; border-collapse:separate; table-layout:fixed;">
+                  <!-- 1. Title -->
+                  <tr>
+                    <td style="padding:16px 16px 12px 16px; font-family:${styles.fontFamily};">
+                      <h3 style="margin:0; font-size:18px; line-height:1.35; color:${styles.accentColor || '#84cc16'}; font-weight:700; font-family:${styles.fontFamily}; word-break:break-word;">
+                        ${block.title || ''}
+                      </h3>
+                    </td>
+                  </tr>
+                  <!-- 2. Photo -->
+                  <tr>
+                    <td align="center" style="padding:0 16px 14px 16px;">
+                      <img src="${block.imageUrl || '/images/slide1_kigali_tech.jpg'}" alt="${block.imageAlt || ''}" width="100%" style="width:100%; max-width:100%; height:auto; max-height:280px; object-fit:cover; border-radius:6px; display:block; border:0; outline:none; text-decoration:none;" />
+                    </td>
+                  </tr>
+                  <!-- 3. Text & Action Button -->
+                  <tr>
+                    <td style="padding:0 16px 16px 16px; font-family:${styles.fontFamily};">
+                      <p style="margin:0 0 14px 0; font-size:13px; line-height:1.6; color:#cbd5e1; font-family:${styles.fontFamily}; word-break:break-word;">
+                        ${block.desc || ''}
+                      </p>
+                      ${block.btnText ? `
+                        <table cellpadding="0" cellspacing="0" border="0" style="margin:0;">
+                          <tr>
+                            <td align="center" style="background:${styles.accentColor || '#84cc16'}; border-radius:4px;">
+                              <a href="${block.btnUrl || '#'}" style="display:inline-block; padding:9px 20px; font-family:${styles.fontFamily}; font-size:12px; font-weight:700; color:#0b1402; text-decoration:none; border-radius:4px;">
+                                ${block.btnText}
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      ` : ''}
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
           `;
@@ -838,38 +858,12 @@ class EmailStore {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${b.subject || 'ORVEXI Communication'}</title>
   <style>
+    /* Responsive email baseline */
+    img { max-width: 100% !important; height: auto !important; }
     @media only screen and (max-width: 600px) {
       .email-container-table {
         width: 100% !important;
         max-width: 100% !important;
-      }
-      .email-col2-card {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        gap: 12px !important;
-      }
-      .email-col2-title-wrap {
-        order: 1 !important;
-        width: 100% !important;
-        display: block !important;
-      }
-      .email-col2-photo-wrap {
-        order: 2 !important;
-        width: 100% !important;
-        display: block !important;
-      }
-      .email-col2-photo-wrap img {
-        width: 100% !important;
-        max-height: 240px !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-      }
-      .email-col2-text-wrap {
-        order: 3 !important;
-        width: 100% !important;
-        display: block !important;
       }
     }
   </style>
