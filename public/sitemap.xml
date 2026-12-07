@@ -188,6 +188,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://orvexi.rw/services/large-format-printing</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://orvexi.rw/services/publishing-videos-articles-branding</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://orvexi.rw/services/it-consultancy</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>

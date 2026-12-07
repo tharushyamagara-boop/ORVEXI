@@ -230,6 +230,42 @@ export const DEFAULT_SERVICE_PAGES = [
     seoDesc: "Ensure your website stays fast, secure, and always online with professional website maintenance and support plans in Kigali, Rwanda by ORVEXI.",
     seoKeywords: "website maintenance rwanda, web support kigali, site security updates rwanda, wordpress maintenance rwanda"
   },
+  {
+    slug: "large-format-printing",
+    category: "Creative Branding",
+    title: "Large Format Printing",
+    tagline: "High-Resolution Banners, Billboards, Signage & Custom Brand Displays",
+    desc: "Make a bold physical impression with ORVEXI's large format printing services. From indoor exhibition backdrops and roll-up banners to weather-resistant outdoor billboards, vehicle wraps, and architectural signage, we deliver vibrant, durable print production.",
+    features: [
+      "High-resolution vinyl banners, billboards, and outdoor hoarding prints",
+      "Roll-up stands, X-banners, teardrop flags, and trade show exhibition displays",
+      "Indoor wall murals, frosted glass decals, and 3D corporate signage",
+      "Vehicle branding wraps, fleet graphics, and perforated window vinyl",
+      "UV-resistant, weatherproof inks engineered for long-term outdoor durability",
+      "End-to-end pre-press design verification, color calibration, and installation"
+    ],
+    seoTitle: "Large Format Printing Services Kigali, Rwanda | ORVEXI",
+    seoDesc: "Professional large format printing in Kigali, Rwanda. High-resolution banners, billboards, roll-up stands, vehicle wraps, and corporate signage by ORVEXI.",
+    seoKeywords: "large format printing kigali, banner printing rwanda, billboard printing kigali, signage rwanda, vehicle branding kigali"
+  },
+  {
+    slug: "publishing-videos-articles-branding",
+    category: "Creative Branding",
+    title: "Publishing (Videos, Articles & Branding)",
+    tagline: "Editorial Articles, Video Production & Multi-Channel Brand Publishing",
+    desc: "Tell your brand story with authority across every medium. We produce and publish corporate documentaries, promotional videos, thought-leadership articles, digital magazines, and cohesive brand publications that educate audiences and elevate market trust.",
+    features: [
+      "Corporate video production, promotional reels, and motion graphics editing",
+      "Thought-leadership articles, whitepapers, and SEO-optimized editorial publishing",
+      "Digital newsletters, annual reports, and interactive corporate publications",
+      "Brand storytelling frameworks and consistent multi-channel voice guidelines",
+      "Cross-platform distribution across web, YouTube, LinkedIn, and press channels",
+      "Integrated analytics tracking readership, watch time, and audience engagement"
+    ],
+    seoTitle: "Publishing Services: Videos, Articles & Branding Rwanda | ORVEXI",
+    seoDesc: "Full-service corporate publishing in Kigali, Rwanda. Video production, editorial articles, digital publications, and brand storytelling by ORVEXI.",
+    seoKeywords: "publishing services rwanda, video production kigali, corporate articles rwanda, brand publishing kigali, digital magazine rwanda"
+  },
 
   // 4. Business Solutions
   {

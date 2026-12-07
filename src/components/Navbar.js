@@ -53,6 +53,8 @@ export function renderNavbar(isAdmin = false, settings = {}) {
                       <li><a href="/services/ui-ux-design" class="mega-menu-link" data-service="UI/UX Design">UI/UX Design</a></li>
                       <li><a href="/services/content-creation" class="mega-menu-link" data-service="Content Creation">Content Creation</a></li>
                       <li><a href="/services/website-maintenance-support" class="mega-menu-link" data-service="Website Maintenance & Support">Website Maintenance &amp; Support</a></li>
+                      <li><a href="/services/large-format-printing" class="mega-menu-link" data-service="Large Format Printing">Large Format Printing</a></li>
+                      <li><a href="/services/publishing-videos-articles-branding" class="mega-menu-link" data-service="Publishing (Videos, Articles & Branding)">Publishing (Videos, Articles &amp; Branding)</a></li>
                     </ul>
                   </div>
 
@@ -128,6 +130,8 @@ export function renderNavbar(isAdmin = false, settings = {}) {
               <a href="/services/ui-ux-design" class="mobile-submenu-item" data-service="UI/UX Design">UI/UX Design</a>
               <a href="/services/content-creation" class="mobile-submenu-item" data-service="Content Creation">Content Creation</a>
               <a href="/services/website-maintenance-support" class="mobile-submenu-item" data-service="Website Maintenance & Support">Website Maintenance &amp; Support</a>
+              <a href="/services/large-format-printing" class="mobile-submenu-item" data-service="Large Format Printing">Large Format Printing</a>
+              <a href="/services/publishing-videos-articles-branding" class="mobile-submenu-item" data-service="Publishing (Videos, Articles & Branding)">Publishing (Videos, Articles &amp; Branding)</a>
             </div>
             <div class="mobile-submenu-col">
               <span class="mobile-submenu-cat">Business Solutions</span>
