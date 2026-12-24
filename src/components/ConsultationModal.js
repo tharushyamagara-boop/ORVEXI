@@ -22,8 +22,11 @@ export function renderContact(contactData = {}) {
     'General Technical Consultation'
   ];
   const servicesList = (Array.isArray(contactData.services) && contactData.services.length > 0)
-    ? contactData.services
-    : defaultServices;
+    ? [...contactData.services]
+    : [...defaultServices];
+  if (!servicesList.some(s => (typeof s === 'string' ? s : (s.name || s.title || '')).toLowerCase().includes('commercial representation'))) {
+    servicesList.push('Commercial Representation & Dealership');
+  }
 
   const servicesOptionsHtml = servicesList.map(s => {
     const val = typeof s === 'string' ? s.trim() : (s.name || s.title || '');

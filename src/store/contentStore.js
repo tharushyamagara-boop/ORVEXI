@@ -402,10 +402,13 @@ export const DEFAULT_CONTENT = {
     title: "Company Overview",
     desc: "We are a privately incorporated Rwandan technology company, registered with the Rwanda Development Board and engaged in software and IT services.",
     paragraphs: [
-      "We were incorporated on <strong>20 October 2025</strong> under Rwandan company law (Law N° 007/2021 of 05/02/2021) as a private company limited by shares, with our registered office in Niboye, Kicukiro, Umujyi wa Kigali.",
-      "Our primary business activity is <strong>Software Publishing</strong> (RDB code J5820), complemented by a range of computer programming, IT consultancy, data processing, and web portal services.",
-      "We are led by our <strong>Managing Director and Chair, Theophile HARUSHYAMAGARA</strong>, and were co-founded with shareholder <strong>Yvette NSABARUGIRA</strong>.",
-      "We hold an authorised share capital of <strong>RWF 1,000,000,000</strong> (one billion Rwandan francs) divided across ordinary, preferential, non-voting, and redeemable share classes."
+      "<strong>ORVEXI Ltd</strong> is a Rwandan technology company dedicated to developing innovative, scalable, and accessible digital solutions that empower individuals, businesses, and institutions across Africa and beyond.",
+      "Our primary business activity is <strong>Software Publishing</strong>, complemented by software engineering, web and mobile application development, IT consultancy, cloud hosting, domain services, data processing, and digital platform management.",
+      "<h3 style=\"margin:1.25rem 0 0.4rem; font-size:1.05rem; color:#fff;\">Our Flagship Product</h3>Our flagship product, <strong>LopRok</strong>, is an innovative web and mobile social music platform designed to empower artists, music producers, and independent creators to create, collaborate, distribute, and monetize their talent through an integrated digital ecosystem. LopRok represents our commitment to developing proprietary technology that addresses market needs, unlocks economic opportunities, and contributes to Africa's growing digital economy.",
+      "<h3 style=\"margin:1.25rem 0 0.4rem; font-size:1.05rem; color:#fff;\">Our Portfolio</h3>Beyond our proprietary products, ORVEXI develops customized digital solutions tailored to the operational and commercial needs of businesses and institutions. Our portfolio reflects our capabilities in software development, digital transformation, business automation, and integrated web-based systems. Explore our portfolio to discover our products, projects, and technological capabilities.",
+      "<h3 style=\"margin:1.25rem 0 0.4rem; font-size:1.05rem; color:#fff;\">Commercial Representation & Dealership</h3>In addition to our technology operations, ORVEXI is actively seeking strategic commercial representation, dealership, and distribution partnerships with international manufacturers and suppliers looking to enter or expand in <strong>Rwanda</strong> and the <strong>Democratic Republic of Congo (DRC)</strong>—with a focus on electric mobility (EVs), consumer electronics, and home appliances.",
+      "<h3 style=\"margin:1.25rem 0 0.4rem; font-size:1.05rem; color:#fff;\">Our Vision</h3>To become a leading African technology company recognized for building innovative, globally competitive digital products and delivering transformative technology solutions.",
+      "<h3 style=\"margin:1.25rem 0 0.4rem; font-size:1.05rem; color:#fff;\">Our Mission</h3>To design, develop, and deliver reliable, accessible, and scalable technology solutions that solve real-world challenges, accelerate digital transformation, and create sustainable economic opportunities."
     ],
     officePhoto: "/images/about_office.jpg",
     officeBadge: "Kigali Innovation Hub • Rwanda",
@@ -604,6 +607,7 @@ export const DEFAULT_CONTENT = {
       "IT Consultancy & Systems Advisory",
       "Data Processing & Cloud Infrastructure",
       "Web Portals & Enterprise Platforms",
+      "Commercial Representation & Dealership",
       "General Technical Consultation"
     ],
     timeSlots: [

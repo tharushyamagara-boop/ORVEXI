@@ -3,8 +3,8 @@ export function renderAbout(aboutData = {}) {
   const title = aboutData.title || 'Company Overview';
   const desc = aboutData.desc || 'We are a privately incorporated Rwandan technology company, registered with the Rwanda Development Board and engaged in software and IT services.';
   const paragraphs = aboutData.paragraphs || [
-    'We were incorporated on <strong>20 October 2025</strong> under Rwandan company law as a private company limited by shares, with our registered office in Niboye, Kicukiro, Umujyi wa Kigali.',
-    'Our primary business activity is <strong>Software Publishing</strong> (RDB code J5820), complemented by a range of computer programming, IT consultancy, data processing, and web portal services.'
+    '<strong>ORVEXI Ltd</strong> is a Rwandan technology company dedicated to developing innovative, scalable, and accessible digital solutions that empower individuals, businesses, and institutions across Africa and beyond.',
+    'Our primary business activity is <strong>Software Publishing</strong>, complemented by software engineering, web and mobile application development, IT consultancy, cloud hosting, domain services, data processing, and digital platform management.'
   ];
   const photo = aboutData.officePhoto || '/images/about_office.jpg';
   const reg = aboutData.registration || {
