@@ -192,6 +192,34 @@ export const EMAIL_SECTION_PRESETS = [
     ]
   },
   {
+    id: 'dealership-outreach',
+    name: 'Dealership & Partnership Outreach',
+    desc: 'Introduce ORVEXI for international distribution, dealership, and market development in Rwanda & DRC',
+    badge: 'Partnerships',
+    blocks: [
+      {
+        type: 'heading',
+        text: 'STRATEGIC DISTRIBUTION & MARKET DEVELOPMENT IN RWANDA & DRC',
+        align: 'left',
+        color: '#ffffff'
+      },
+      {
+        type: 'paragraph',
+        text: 'ORVEXI is a Kigali-based corporate hub actively seeking long-term commercial representation and dealership partnerships with international manufacturers in Electric Mobility (EVs), Consumer Electronics, and Home Appliances.',
+        align: 'left',
+        color: '#cbd5e1'
+      },
+      {
+        type: 'button',
+        text: 'Explore Our Dealership Profile >>',
+        url: 'https://orvexi.rw/services/commercial-representation-dealership',
+        align: 'left',
+        btnBg: '#84cc16',
+        btnColor: '#0b1402'
+      }
+    ]
+  },
+  {
     id: 'metrics-kpi',
     name: 'Enterprise SLA & Benchmarks',
     desc: 'Key milestones, SLA reliability, and uptime guarantee badges',

@@ -287,6 +287,24 @@ export const DEFAULT_SERVICE_PAGES = [
     seoKeywords: "it consultancy rwanda, technology consultant kigali, it advisory services rwanda, cloud consulting kigali"
   },
   {
+    slug: "commercial-representation-dealership",
+    category: "Business Solutions",
+    title: "Commercial Representation & Dealership",
+    tagline: "Connecting International Brands with Rwanda & Central/East African Markets",
+    desc: "ORVEXI is actively seeking strategic distribution, dealership, and commercial representation partnerships with international manufacturers and suppliers. Based in Kigali, Rwanda—with a long-term vision extending into the Democratic Republic of Congo (DRC)—we provide a dedicated local hub to explore market entry, product distribution, and sustainable brand growth across electric mobility, consumer electronics, and home appliances.",
+    features: [
+      "Open to authorized dealership & distribution proposals for Rwanda and DRC",
+      "Target focus: Electric Vehicles (EVs), Consumer Electronics, and Home Appliances",
+      "Local market development, B2B/retail channel setup, and commercial representation",
+      "Demonstration, showroom, and digital marketing support for partner brands",
+      "Structured import, regulatory compliance, and after-sales coordination readiness",
+      "Direct partnership inquiries for consignment, dealer financing, and long-term growth"
+    ],
+    seoTitle: "Commercial Representation & Dealership Partnerships Rwanda & DRC | ORVEXI",
+    seoDesc: "Connect with ORVEXI in Kigali, Rwanda for commercial representation, dealership, and distribution partnerships across Rwanda and the DRC in EVs, electronics, and appliances.",
+    seoKeywords: "commercial representation rwanda, dealership partner rwanda, electronics distributor kigali, ev distribution rwanda drc, brand representation east africa"
+  },
+  {
     slug: "ai-solutions",
     category: "Business Solutions",
     title: "AI Solutions",

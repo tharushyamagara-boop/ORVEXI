@@ -68,6 +68,17 @@ export function renderNavbar(isAdmin = false, settings = {}) {
                       <li><a href="/services/project-collaboration" class="mega-menu-link" data-service="Project Collaboration">Project Collaboration</a></li>
                     </ul>
                   </div>
+
+                  <div class="mega-menu-col">
+                    <h4 class="mega-menu-heading">Dealership &amp; Representation</h4>
+                    <div class="mega-menu-underline"></div>
+                    <ul class="mega-menu-list">
+                      <li><a href="/services/commercial-representation-dealership" class="mega-menu-link" data-service="Commercial Representation & Dealership">Commercial Representation &amp; Dealership</a></li>
+                      <li><a href="/services/commercial-representation-dealership" class="mega-menu-link" data-service="Commercial Representation & Dealership">Electric Vehicles (EVs)</a></li>
+                      <li><a href="/services/commercial-representation-dealership" class="mega-menu-link" data-service="Commercial Representation & Dealership">Consumer Electronics</a></li>
+                      <li><a href="/services/commercial-representation-dealership" class="mega-menu-link" data-service="Commercial Representation & Dealership">Rwanda &amp; DRC Market Entry</a></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </li>
@@ -139,6 +150,13 @@ export function renderNavbar(isAdmin = false, settings = {}) {
               <a href="/services/ai-solutions" class="mobile-submenu-item" data-service="AI Solutions">AI Solutions</a>
               <a href="/services/digital-transformation" class="mobile-submenu-item" data-service="Digital Transformation">Digital Transformation</a>
               <a href="/services/project-collaboration" class="mobile-submenu-item" data-service="Project Collaboration">Project Collaboration</a>
+            </div>
+            <div class="mobile-submenu-col">
+              <span class="mobile-submenu-cat">Dealership &amp; Representation</span>
+              <a href="/services/commercial-representation-dealership" class="mobile-submenu-item" data-service="Commercial Representation & Dealership">Commercial Representation &amp; Dealership</a>
+              <a href="/services/commercial-representation-dealership" class="mobile-submenu-item" data-service="Commercial Representation & Dealership">Electric Vehicles (EVs)</a>
+              <a href="/services/commercial-representation-dealership" class="mobile-submenu-item" data-service="Commercial Representation & Dealership">Consumer Electronics</a>
+              <a href="/services/commercial-representation-dealership" class="mobile-submenu-item" data-service="Commercial Representation & Dealership">Rwanda &amp; DRC Market Entry</a>
             </div>
           </div>
         </div>

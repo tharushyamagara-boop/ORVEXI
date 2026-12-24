@@ -18,6 +18,7 @@ export function renderContact(contactData = {}) {
     'IT Consultancy & Systems Advisory',
     'Data Processing & Cloud Infrastructure',
     'Web Portals & Enterprise Platforms',
+    'Commercial Representation & Dealership',
     'General Technical Consultation'
   ];
   const servicesList = (Array.isArray(contactData.services) && contactData.services.length > 0)

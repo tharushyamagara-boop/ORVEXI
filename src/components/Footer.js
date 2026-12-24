@@ -52,6 +52,7 @@ export function renderFooter(settings = {}, contact = {}) {
               <li><a href="/services" class="footer-link">IT Consultancy</a></li>
               <li><a href="/services" class="footer-link">Data Processing &amp; Hosting</a></li>
               <li><a href="/services" class="footer-link">Web Portals</a></li>
+              <li><a href="/services/commercial-representation-dealership" class="footer-link">Commercial Representation &amp; Dealership</a></li>
             </ul>
           </div>
 
